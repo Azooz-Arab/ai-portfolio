@@ -1,0 +1,49 @@
+1. Testing StructuredFactChecker (Adversarial Errors & Valid Compressions):
+  [CAUGHT/FAIL     ] Relation swap: likes -> hates -> relation_changed:alice:like->hate
+  [CAUGHT/FAIL     ] Polarity flip: does not like -> likes -> polarity_flipped:alice:like(NEG->POS)
+  [CAUGHT/FAIL     ] Relation change: lives in -> visited -> relation_changed:maha:live_in->visit
+  [CAUGHT/FAIL     ] Entity swap: Alice/Bob -> polarity_flipped:alice:like(POS->NEG)
+  [CAUGHT/FAIL     ] Numeric owner swap (same global numbers!) -> bound_number_mismatch:alice:['70']!=['90']
+  [CAUGHT/FAIL     ] Date owner swap (same global years!) -> bound_number_mismatch:alice:['2022']!=['2024']
+  [CAUGHT/FAIL     ] Dropped independent fact -> dropped_entities:['bob', 'riyadh']
+  [CAUGHT/FAIL     ] Hallucinated entity added -> hallucinated_entities:['omar']
+  [CAUGHT/FAIL     ] Hallucinated number added -> hallucinated_numbers:['3']
+  [CAUGHT/FAIL     ] Unparseable complex sentence altered (fail-closed -> UNCERTAIN) -> dropped_object_facts:despite:heavy:missing=['and', 'attending', 'delays', 'remained', 'traffic', 'worthwhile']
+  [VALID/PASS     ] Filler & adverb removal (unit token reduction: 42.9%)
+  [VALID/PASS     ] Discourse connector & redundant phrasing removal (unit token reduction: 27.3%)
+  [VALID/PASS     ] Exact fact deduplication (unit token reduction: 60.0%)
+  [VALID/PASS     ] Preserving numbers, dates & negation while trimming filler (unit token reduction: 16.7%)
+
+2. Testing Fail-Closed Gate & Content-Hash Cache Invalidation:
+  [PASS] Gate falls back to original on UNCERTAIN parse
+  [PASS] CompressionCache invalidates automatically on memory content/timestamp update
+
+3. Testing Cluster-Aware Paired Bootstrap & Non-Inferiority Verdict:
+  [PASS] Wide CI around 0 -> INCONCLUSIVE: Evidence insufficient to rule out degradation worse than -1.50 pp margin: Delta=+0.00 pp, 95% CI=[-50.00, +50.00] pp crosses -1.50 pp.
+  [PASS] Clear accuracy drop -> FAIL_DEGRADATION_PROVEN
+  [PASS] Tight CI >= -1.5 pp + 30% savings -> PASS_NON_INFERIOR (unit=conversation_cluster)
+  [PASS] qid mismatch cleanly rejected
+
+4. Testing Conversation-Level Dev/Test Split & Commit Pinning:
+  [PASS] Manifest rejected <PIN_AFTER_GIT_CLONE> placeholder
+  [PASS] Conversation-level Dev/Test split & leakage guard verified
+
+5. Testing Strict Formatted-Context Budget & Per-Condition CostLedger:
+  [PASS] Strict budget measures formatted context (incl. timestamp/bullet), not raw text alone
+  [PASS] Separate per-condition CostLedgers (Cold vs Warm vs Eval vs Shared) verified
+  [PASS] RealTokenizer refuses missing tiktoken / unknown model fallback
+
+ALL V3 UNIT & INVARIANT TESTS PASSED.
+test_cache_collision (__main__.RegressionTests.test_cache_collision) ... ok
+test_empty_context (__main__.RegressionTests.test_empty_context) ... ok
+test_judge_boolean (__main__.RegressionTests.test_judge_boolean) ... ok
+test_judge_fence (__main__.RegressionTests.test_judge_fence) ... ok
+test_judge_malformed (__main__.RegressionTests.test_judge_malformed) ... ok
+test_lock_manifest (__main__.RegressionTests.test_lock_manifest) ... ok
+test_lock_no_overwrite (__main__.RegressionTests.test_lock_no_overwrite) ... ok
+test_lock_split (__main__.RegressionTests.test_lock_split) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+OK
