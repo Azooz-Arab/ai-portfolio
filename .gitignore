@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env*
+.venv/
+*.pth*
+*.pt
+data/
+patches/
+.ipynb_checkpoints/
+*.pdf
+*.docx
