@@ -1,0 +1,17 @@
+numpy
+pandas
+opencv-python
+scikit-image
+scikit-learn
+matplotlib
+seaborn
+easyocr
+pytesseract
+ultralytics
+torch
+torchvision
+openai
+google-generativeai
+python-dotenv
+jupyter
+tqdm
