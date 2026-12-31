@@ -1,0 +1,14 @@
+source,target,weight
+near,alarm,1.5
+closing,alarm,0.45
+alarm,alarm,0.25
+clear,go,2.3
+alarm,go,-1.4
+biasL,left,1.5
+biasR,right,1.5
+alarm,left,0.4
+alarm,right,0.4
+left,right,-1.4
+right,left,-1.4
+left,left,0.3
+right,right,0.3
